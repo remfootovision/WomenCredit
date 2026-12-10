@@ -163,18 +163,18 @@ def main():
     axL.plot(range(1, 11), dec_meanxg, "o-", color="#3b6ea5")
     axL.set_xlabel("possession decile by model danger $S=\\sum_j D_{\\mathrm{OUT},j}$ (low $\\to$ high)")
     axL.set_ylabel("mean real xG of possessions")
-    axL.set_title(f"Calibration: model danger ranks real xG\nAUC(shot)={auc_sum:.2f}, "
-                  f"Spearman={sp_sum:+.2f} ({len(recs)} poss.)")
     axL.grid(alpha=0.3)
     xs = np.arange(len(blab))
     axR.bar(xs, bin_meanS, color="#c2641c")
     axR.set_xticks(xs); axR.set_xticklabels(blab)
     axR.set_xlabel("real possession xG bin")
     axR.set_ylabel("mean model danger $S$")
-    axR.set_title("Model danger rises monotonically with real xG")
     axR.grid(alpha=0.3, axis="y")
-    fig.suptitle("The timing-only attribution orders threat at the possession level, not only across 10 roles", y=1.03)
-    fig.savefig(FIGDIR / "fig_action_validation.pdf"); fig.savefig(FIGDIR / "fig_action_validation.png")
+    # No baked-in titles: the LaTeX caption carries the description (and avoids a
+    # clipped suptitle). bbox_inches="tight" trims surrounding whitespace.
+    fig.tight_layout()
+    fig.savefig(FIGDIR / "fig_action_validation.pdf", bbox_inches="tight")
+    fig.savefig(FIGDIR / "fig_action_validation.png", bbox_inches="tight", dpi=150)
     plt.close(fig)
     print(f"\nfigure written to {FIGDIR/'fig_action_validation.png'}")
 
