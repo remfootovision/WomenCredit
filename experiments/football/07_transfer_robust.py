@@ -211,11 +211,13 @@ def main():
             color="#9c4e13", fontsize=9)
     ax.set_xticks(x); ax.set_xticklabels([names[i] for i in order], rotation=30, ha="right")
     ax.set_ylabel(r"$\Delta$ log-likelihood / event")
-    ax.set_title(f"Leave-one-team-out transfer ({K} folds): role self-excitation beats a memoryless "
-                 f"Poisson on every unseen club\n(the Markov-renewal transition model still predicts "
-                 f"the next touch better: $\\Delta_{{\\mathrm{{markov}}}}<0$)")
+    # No embedded title: the LaTeX caption carries the description (and avoids text that can drift
+    # out of sync with the paper, e.g. who beats whom).
     ax.legend(frameon=False, loc="upper right")
     ax.margins(y=0.18)
+    # Cache the per-club bars so the figure can be re-drawn later WITHOUT re-fitting the models.
+    np.savez(FIGDIR / "fig6_loto_data.npz", exc=exc, mkv=mkv,
+             names=np.array(names, dtype=object), order=order)
     fig.savefig(FIGDIR / "fig6_loto.pdf"); fig.savefig(FIGDIR / "fig6_loto.png"); plt.close(fig)
     print(f"\nfigure written to {FIGDIR/'fig6_loto.png'}")
 
