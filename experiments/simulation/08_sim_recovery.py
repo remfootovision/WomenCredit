@@ -142,7 +142,9 @@ def main():
     ax.set_xscale("log"); ax.set_yscale("log")
     ax.grid(True, which="both", ls="--", alpha=0.4)
     ax.set_xlabel("Number of trajectories $K$"); ax.set_ylabel("Error")
-    ax.legend(frameon=True, loc="upper right", fontsize=12)
+    # Legend outside the axes (to the right) so it never overlaps the recovery curves.
+    ax.legend(frameon=True, loc="upper left", bbox_to_anchor=(1.02, 1.0),
+              fontsize=12, borderaxespad=0.)
     fig.savefig(FIGDIR / "fig_sim_recovery.pdf"); fig.savefig(FIGDIR / "fig_sim_recovery.png")
     plt.close(fig)
 
