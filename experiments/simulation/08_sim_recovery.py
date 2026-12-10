@@ -159,7 +159,9 @@ def main():
     ax.grid(True, which="both", ls="--", alpha=0.4)
     ax.set_xlabel("Number of trajectories $K$")
     ax.set_ylabel(r"MSE ($\hat\alpha$) / relative error ($\hat D$)")
-    ax.legend(frameon=True, loc="upper right")
+    # Legend below the axes so it never overlaps the curves.
+    ax.legend(frameon=True, loc="upper center", bbox_to_anchor=(0.5, -0.17),
+              ncol=1, fontsize=11, borderaxespad=0.)
     fig.savefig(FIGDIR / "fig_sim_matrices.pdf"); fig.savefig(FIGDIR / "fig_sim_matrices.png")
     plt.close(fig)
     print(f"\nfigures written to {FIGDIR}")
